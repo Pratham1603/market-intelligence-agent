@@ -1,0 +1,33 @@
+# Secrets
+.env
+.env.local
+*.local
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.deepeval/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Firebase
+.firebase/
+firebase-debug.log
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+Thumbs.db

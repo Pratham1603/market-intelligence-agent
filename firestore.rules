@@ -1,0 +1,66 @@
+rules_version = '2';
+
+// Owner-only access model. Every document carries a `user_id`; a signed-in user may only read
+// and write documents where user_id matches their uid. The backend is stateless and never
+// writes here — all writes come from the authenticated frontend.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+    function ownsExisting() {
+      return request.auth != null && request.auth.uid == resource.data.user_id;
+    }
+    function ownsIncoming() {
+      return request.auth != null && request.auth.uid == request.resource.data.user_id;
+    }
+
+    // User profile: doc id IS the uid.
+    match /users/{uid} {
+      allow read, write: if isOwner(uid);
+    }
+
+    // All owner-scoped collections share the same rule.
+    match /research_runs/{docId} {
+      allow read, delete: if ownsExisting();
+      allow create, update: if ownsIncoming();
+    }
+    match /sources/{docId} {
+      allow read, delete: if ownsExisting();
+      allow create, update: if ownsIncoming();
+    }
+    match /documents/{docId} {
+      allow read, delete: if ownsExisting();
+      allow create, update: if ownsIncoming();
+    }
+    match /evidence/{docId} {
+      allow read, delete: if ownsExisting();
+      allow create, update: if ownsIncoming();
+    }
+    match /changes/{docId} {
+      allow read, delete: if ownsExisting();
+      allow create, update: if ownsIncoming();
+    }
+    match /decisions/{docId} {
+      allow read, delete: if ownsExisting();
+      allow create, update: if ownsIncoming();
+    }
+    match /reports/{docId} {
+      allow read, delete: if ownsExisting();
+      allow create, update: if ownsIncoming();
+    }
+    match /companies/{docId} {
+      allow read, delete: if ownsExisting();
+      allow create, update: if ownsIncoming();
+    }
+    match /entities/{docId} {
+      allow read, delete: if ownsExisting();
+      allow create, update: if ownsIncoming();
+    }
+    match /monitors/{docId} {
+      allow read, delete: if ownsExisting();
+      allow create, update: if ownsIncoming();
+    }
+  }
+}
