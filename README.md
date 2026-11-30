@@ -29,71 +29,23 @@
 
 ---
 
-## Table of Contents
-
-1. [Hero Section](#1-hero-section)
-2. [Demo Video](#2-demo-video)
-3. [Screenshots](#3-screenshots)
-4. [Overview](#4-overview)
-5. [Key Features](#5-key-features)
-6. [Architecture](#6-architecture)
-7. [Workflow](#7-workflow)
-8. [Tech Stack](#8-tech-stack)
-9. [AI / ML Design](#9-ai--ml-design)
-10. [Project Structure](#10-project-structure)
-11. [Getting Started](#11-getting-started)
-12. [Environment Variables](#12-environment-variables)
-13. [API Documentation](#13-api-documentation)
-14. [Database Design](#14-database-design)
-15. [Security](#15-security)
-16. [Testing](#16-testing)
-17. [Deployment](#17-deployment)
-18. [Monitoring & Observability](#18-monitoring--observability)
-19. [Performance & Evaluation](#19-performance--evaluation)
-20. [Roadmap](#20-roadmap)
-21. [Limitations](#21-limitations)
-22. [Contributing](#22-contributing)
-23. [License & Acknowledgements](#23-license--acknowledgements)
-
----
-
-## 1. Hero Section
-
-<img src="./assets/banner.png" alt="AI Market Intelligence" width="100%" />
-
 - **Product Name:** AI Market Intelligence Layer
 - **Tagline:** Autonomous multi-agent market investigation, grounded evidence extraction, and calibrated executive decision briefings.
 - **Badges:** Next.js 15, FastAPI, LangGraph, Google Gemini 1.5, Context.dev, Laya AI, MIT License.
 
 ---
 
-## 2. Demo Video
+## Demo Video
 
 <p align="center">
-  <video src="./assets/demo.mp4" controls width="100%" poster="./assets/screenshots/workbench_3column.png">
-    Your browser does not support the video tag. <a href="./assets/demo.mp4">Download Demo Video (.mp4)</a>
-  </video>
+  <a href="https://github.com/user-attachments/assets/d3bfb23f-bc58-4c19-9de3-dbfd97cdd504">
+    <img src="https://github.com/user-attachments/assets/57cbd63a-385a-43d8-8502-8a740675a091" width="800" alt="Watch Project Demo">
+  </a>
 </p>
 
-> *Full 2.5-minute walkthrough showing autonomous task planning, live web scraping via Context.dev, calibrated Laya AI impact scoring, collapsible workbench sidebars, and 1-click PDF/Markdown export.*
-
 ---
 
-## 3. Screenshots
-
-| 1. Landing & Home Interface (4) | 2. Authentication & Sign-In (2) |
-|:---:|:---:|
-| <img src="./assets/screenshots/landing_home.png" alt="Landing Home Interface" width="100%" /> | <img src="./assets/screenshots/auth_login.png" alt="Authentication & Sign-In" width="100%" /> |
-| *Hero launchpad with adaptive search modes, quick actions, and strategic inquiry prompt* | *Secure Google OAuth and credential login with living mosaic background* |
-
-| 3. Three-Column Collapsible Research Workbench (1) | 4. Research History & Saved Reports Archive (3) |
-|:---:|:---:|
-| <img src="./assets/screenshots/workbench_3column.png" alt="3-Column Collapsible Research Workbench" width="100%" /> | <img src="./assets/screenshots/archive_history.png" alt="Research History & Saved Reports" width="100%" /> |
-| *Real-time step timeline (12/12), synthesized report with Laya scores, and 23 verified sources with independent collapse toggles* | *Firebase Firestore cloud sync archive with instant dossier reloading and query management* |
-
----
-
-## 4. Overview
+##  Overview
 
 ### What the Product Does
 The **AI Market Intelligence Layer** is an autonomous multi-agent platform designed for founders, strategy executives, product managers, and venture investors. Users input high-level market or competitive questions, and the agent decomposes the query, plans parallel research tasks, crawls live web and official documentation via Context.dev, evaluates impact through Laya AI, and synthesizes structured executive dossiers.
@@ -110,7 +62,7 @@ The **AI Market Intelligence Layer** is an autonomous multi-agent platform desig
 
 ---
 
-## 5. Key Features
+## Key Features
 
 - **Autonomous Multi-Task Planner:** Automatically analyzes user queries and orchestrates parallelized search tasks.
 - **4 Adaptive Strategic Modes:**
@@ -126,31 +78,29 @@ The **AI Market Intelligence Layer** is an autonomous multi-agent platform desig
 
 ---
 
-## 6. Architecture
+## Screenshots
 
-```mermaid
-flowchart TD
-    User["Analyst / Executive Query"] --> Client["Next.js 15 Client (App Router)"]
-    Client -->|Firebase ID Token Auth| Route["FastAPI POST /api/research"]
-    
-    subgraph LangGraph Orchestration State Machine
-        Route --> Guard["Input Sanitize & SSRF Guard"]
-        Guard --> Planner["Planner Node (Gemini 1.5)"]
-        Planner --> Tools["Parallel Web Scraping (Context.dev REST API)"]
-        Tools --> Evidence["Evidence Analyst (Atomic Claim Extraction)"]
-        Evidence --> Laya["Laya AI Decision Engine (Impact & Contradiction)"]
-        Laya -->|Research Gaps Detected| Planner
-        Laya -->|Verification Complete| Synth["Dossier Synthesizer (Gemini 1.5)"]
-    end
-    
-    Synth --> SSE["Server-Sent Events (SSE) Streamer"]
-    SSE --> StreamView["Workbench Real-Time Timeline & Report"]
-    StreamView --> Firestore["Firebase Firestore (Client-Side Encrypted Storage)"]
-```
+| 1. Landing & Home Interface (4) | 2. Authentication & Sign-In (2) |
+|:---:|:---:|
+| <img src="./assets/screenshots/landing_home.png" alt="Landing Home Interface" width="100%" /> | <img src="./assets/screenshots/auth_login.png" alt="Authentication & Sign-In" width="100%" /> |
+| *Hero launchpad with adaptive search modes, quick actions, and strategic inquiry prompt* | *Secure Google OAuth and credential login with living mosaic background* |
+
+| 3. Three-Column Collapsible Research Workbench (1) | 4. Research History & Saved Reports Archive (3) |
+|:---:|:---:|
+| <img src="./assets/screenshots/workbench_3column.png" alt="3-Column Collapsible Research Workbench" width="100%" /> | <img src="./assets/screenshots/archive_history.png" alt="Research History & Saved Reports" width="100%" /> |
+| *Real-time step timeline (12/12), synthesized report with Laya scores, and 23 verified sources with independent collapse toggles* | *Firebase Firestore cloud sync archive with instant dossier reloading and query management* |
 
 ---
 
-## 7. Workflow
+## Architecture
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/8923334a-f62f-40b2-b10a-c2071fa3405c" alt="System Architecture" width="100%">
+</p>
+
+---
+
+## Workflow
 
 ```
 [1. User Inquiry]
@@ -182,7 +132,7 @@ flowchart TD
 
 ---
 
-## 8. Tech Stack
+## Tech Stack
 
 | Layer | Technology | Purpose |
 |---|---|---|
@@ -199,7 +149,7 @@ flowchart TD
 
 ---
 
-## 9. AI / ML Design
+## AI / ML Design
 
 ### State Machine (`GraphState`)
 The agent runtime is managed via LangGraph in `backend/app/graph/state.py`:
@@ -218,7 +168,7 @@ The agent runtime is managed via LangGraph in `backend/app/graph/state.py`:
 
 ---
 
-## 10. Project Structure
+## Project Structure
 
 ```
 market-intelligence-agent/
@@ -261,7 +211,7 @@ market-intelligence-agent/
 
 ---
 
-## 11. Getting Started
+## Getting Started
 
 ### 1. Clone & Set Up Python Virtual Environment
 ```bash
@@ -318,7 +268,7 @@ npm run dev
 
 ---
 
-## 12. Environment Variables
+## Environment Variables
 
 | Variable | Environment | Required | Description |
 |---|---|:---:|---|
@@ -333,7 +283,7 @@ npm run dev
 
 ---
 
-## 13. API Documentation
+## API Documentation
 
 Interactive Swagger documentation is available at `http://127.0.0.1:8000/docs`.
 
@@ -364,7 +314,7 @@ data: {"type": "report", "payload": {"title": "Anthropic API Pricing Analysis", 
 
 ---
 
-## 14. Database Design
+## Database Design
 
 Data is persisted on the client side into Google Cloud Firestore:
 
@@ -407,7 +357,7 @@ erDiagram
 
 ---
 
-## 15. Security
+## Security
 
 - **Client-Side Firestore Encapsulation:** The backend is stateless and holds zero database credentials. All reads/writes enforce owner-only isolation:
   ```javascript
@@ -421,7 +371,7 @@ erDiagram
 
 ---
 
-## 16. Testing
+## Testing
 
 The backend includes unit tests, integration tests, and LLM evaluation tests via DeepEval:
 
@@ -445,7 +395,7 @@ npm run lint
 
 ---
 
-## 17. Deployment
+## Deployment
 
 - **Frontend (Vercel / Cloudflare Pages):**
   - Push repository to GitHub.
@@ -458,32 +408,20 @@ npm run lint
 
 ---
 
-## 18. Monitoring & Observability
+## Monitoring & Observability
 
 - **Langfuse Cloud:** Live span-level execution graph tracking latency, tokens, and prompt versioning.
 - **Real-Time Cost Counter:** Computes exact cost breakdown per query (Gemini tokens, Laya tokens, total USD) rendered in the workspace footer.
 
 ---
 
-## 19. Performance & Evaluation
+## Performance & Evaluation
 
 - **Latency:**
   - Fast Web Search: `< 3.2 seconds`
   - Deep Research (multi-turn scraping): `12–18 seconds`
 - **Faithfulness Benchmark:** High accuracy rating via DeepEval LLM-judge verification on ground-truth Context.dev URLs.
 - **Average Run Cost:** `~$0.003` to `~$0.007` USD per comprehensive dossier.
-
----
-
-## 20. Roadmap
-
-- [x] Cyclical LangGraph multi-agent loop with Context.dev web retrieval.
-- [x] Laya AI Decision Engine integration with calibrated 0–100 impact scoring.
-- [x] 4 Adaptive research modes & Server-Sent Events (SSE) streaming.
-- [x] 3-Column collapsible workbench, publication PDF briefs, and Settings console.
-- [ ] Automated Company Intelligence Watchlists with scheduled daily diff alerts.
-- [ ] Slack & Discord Webhook notification dispatchers for high-impact alerts.
-- [ ] Multi-Model Arena (comparative parallel runs across Gemini, Claude, and GPT-4o).
 
 ---
 
@@ -495,7 +433,7 @@ npm run lint
 
 ---
 
-## 22. Contributing
+## Contributing
 
 Contributions are welcome! Please follow these steps:
 1. Fork the Project.
@@ -506,7 +444,7 @@ Contributions are welcome! Please follow these steps:
 
 ---
 
-## 23. License & Acknowledgements
+## License & Acknowledgements
 
 ### License
 Distributed under the **MIT License**. See `LICENSE` for details.
@@ -519,6 +457,8 @@ Distributed under the **MIT License**. See `LICENSE` for details.
 - [Next.js](https://nextjs.org/) & [Vercel](https://vercel.com/) for App Router architecture.
 
 ---
+
+
 
 <div align="center">
   <sub>Built with Google Gemini 1.5 • LangGraph • Context.dev • Laya AI • Next.js 15</sub>
