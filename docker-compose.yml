@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - FRONTEND_ORIGINS=http://localhost:3000,http://127.0.0.1:3000
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_BASE_URL: http://localhost:8000
+        NEXT_PUBLIC_FIREBASE_API_KEY: AIzaSyBl-PSzYGzsZV0Ez2WLgKrKGg0t6LLHqAQ
+        NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: market-research-agent-84560.firebaseapp.com
+        NEXT_PUBLIC_FIREBASE_PROJECT_ID: market-research-agent-84560
+        NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET: market-research-agent-84560.firebasestorage.app
+        NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID: 543240826120
+        NEXT_PUBLIC_FIREBASE_APP_ID: 1:543240826120:web:9fbc6f504477989fa750bd
+        NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID: G-ETDR59K8R8
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    restart: unless-stopped

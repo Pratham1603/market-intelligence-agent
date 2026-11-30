@@ -63,9 +63,11 @@ class Settings:
     FIREBASE_PROJECT_ID: str = os.getenv("FIREBASE_PROJECT_ID", "market-research-agent-84560")
 
     # CORS — the Next.js dev origin
-    FRONTEND_ORIGINS: list[str] = os.getenv(
-        "FRONTEND_ORIGINS", "http://localhost:3000"
-    ).split(",")
+    FRONTEND_ORIGINS: list[str] = [
+        o.strip()
+        for o in os.getenv("FRONTEND_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000").split(",")
+        if o.strip()
+    ]
 
     @property
     def langfuse_enabled(self) -> bool:

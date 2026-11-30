@@ -34,10 +34,11 @@ NODE_META: dict[str, tuple[str, RunStatus]] = {
 
 app = FastAPI(title="Market Intelligence API", version="0.1.0")
 
+allow_all = "*" in settings.FRONTEND_ORIGINS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.FRONTEND_ORIGINS,
-    allow_credentials=True,
+    allow_origins=["*"] if allow_all else settings.FRONTEND_ORIGINS,
+    allow_credentials=not allow_all,
     allow_methods=["*"],
     allow_headers=["*"],
 )
