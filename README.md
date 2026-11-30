@@ -70,7 +70,7 @@
 ## 2. Demo Video
 
 <p align="center">
-  <video src="./assets/demo.mp4" controls width="100%" poster="./assets/screenshots/workbench_report.png">
+  <video src="./assets/demo.mp4" controls width="100%" poster="./assets/screenshots/workbench_3column.png">
     Your browser does not support the video tag. <a href="./assets/demo.mp4">Download Demo Video (.mp4)</a>
   </video>
 </p>
@@ -81,15 +81,15 @@
 
 ## 3. Screenshots
 
-| Research Workspace (3-Column Collapsible Workbench) | Real-Time Agent Progress & Tool Execution |
+| 1. Landing & Home Interface (4) | 2. Authentication & Sign-In (2) |
 |:---:|:---:|
-| <img src="./assets/screenshots/workbench_report.png" alt="3-Column Workbench" width="100%" /> | <img src="./assets/screenshots/live_progress.png" alt="Live Progress" width="100%" /> |
-| *Synthesized report with auto-expanding reading canvas* | *Node timeline tracking scraping and reasoning in real time* |
+| <img src="./assets/screenshots/landing_home.png" alt="Landing Home Interface" width="100%" /> | <img src="./assets/screenshots/auth_login.png" alt="Authentication & Sign-In" width="100%" /> |
+| *Hero launchpad with adaptive search modes, quick actions, and strategic inquiry prompt* | *Secure Google OAuth and credential login with living mosaic background* |
 
-| Laya AI Decision Scoring & Key Findings | Autonomous Query Launch Console |
+| 3. Three-Column Collapsible Research Workbench (1) | 4. Research History & Saved Reports Archive (3) |
 |:---:|:---:|
-| <img src="./assets/screenshots/decision_summary.png" alt="Decision Scoring" width="100%" /> | <img src="./assets/screenshots/landing_workspace.png" alt="Workspace Launch" width="100%" /> |
-| *Calibrated confidence, change classification & impact rating* | *Mode-adaptive strategic research interface* |
+| <img src="./assets/screenshots/workbench_3column.png" alt="3-Column Collapsible Research Workbench" width="100%" /> | <img src="./assets/screenshots/archive_history.png" alt="Research History & Saved Reports" width="100%" /> |
+| *Real-time step timeline (12/12), synthesized report with Laya scores, and 23 verified sources with independent collapse toggles* | *Firebase Firestore cloud sync archive with instant dossier reloading and query management* |
 
 ---
 
