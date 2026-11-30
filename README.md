@@ -39,7 +39,7 @@
 
 <p align="center">
   <a href="https://github.com/user-attachments/assets/d3bfb23f-bc58-4c19-9de3-dbfd97cdd504">
-    <img src="https://github.com/user-attachments/assets/d3bfb23f-bc58-4c19-9de3-dbfd97cdd504" alt="Project Demo" width="800">
+    <video src="https://github.com/user-attachments/assets/d3bfb23f-bc58-4c19-9de3-dbfd97cdd504" width="800" controls></video>
   </a>
 </p>
 
