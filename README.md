@@ -69,24 +69,27 @@
 
 ## 2. Demo Video
 
-<!-- Replace with your actual demo GIF or YouTube / Loom walkthrough link -->
-[![Watch Demo Video](https://img.shields.io/badge/Demo_Video-Watch_Walkthrough_(Loom)-6366f1?style=for-the-badge&logo=loom&logoColor=white)](https://github.com)
+<p align="center">
+  <video src="./assets/demo.mp4" controls width="100%" poster="./assets/screenshots/workbench_report.png">
+    Your browser does not support the video tag. <a href="./assets/demo.mp4">Download Demo Video (.mp4)</a>
+  </video>
+</p>
 
-> *A 2-minute walkthrough showing a real inquiry ("What changed in Anthropic's pricing recently?"), live multi-turn web scraping, Laya impact scoring, and instant PDF dossier generation.*
+> *Full 2.5-minute walkthrough showing autonomous task planning, live web scraping via Context.dev, calibrated Laya AI impact scoring, collapsible workbench sidebars, and 1-click PDF/Markdown export.*
 
 ---
 
 ## 3. Screenshots
 
-| Research Workspace (3-Column Collapsible) | Settings & Model Customization |
+| Research Workspace (3-Column Collapsible Workbench) | Real-Time Agent Progress & Tool Execution |
 |:---:|:---:|
-| ![Workspace UI](https://via.placeholder.com/600x340/000000/3b82f6?text=Workspace+3-Column+Workbench) | ![Settings Console](https://via.placeholder.com/600x340/000000/10b981?text=Settings+Modal+Preferences) |
-| *Real-time step timeline, decision stat cards, and auto-expanding report* | *Model runtime switching, Laya thresholds, and archive export* |
+| <img src="./assets/screenshots/workbench_report.png" alt="3-Column Workbench" width="100%" /> | <img src="./assets/screenshots/live_progress.png" alt="Live Progress" width="100%" /> |
+| *Synthesized report with auto-expanding reading canvas* | *Node timeline tracking scraping and reasoning in real time* |
 
-| Clean Light Mode | Executive Printable PDF Brief |
+| Laya AI Decision Scoring & Key Findings | Autonomous Query Launch Console |
 |:---:|:---:|
-| ![Light Theme](https://via.placeholder.com/600x340/f8fafc/0f172a?text=Clean+Light+Mode+Theme) | ![Print PDF View](https://via.placeholder.com/600x340/ffffff/000000?text=Printable+PDF+Executive+Dossier) |
-| *Crisp editorial daylight aesthetic with living mosaic background* | *Dedicated `@media print` layout with ground-truth citations* |
+| <img src="./assets/screenshots/decision_summary.png" alt="Decision Scoring" width="100%" /> | <img src="./assets/screenshots/landing_workspace.png" alt="Workspace Launch" width="100%" /> |
+| *Calibrated confidence, change classification & impact rating* | *Mode-adaptive strategic research interface* |
 
 ---
 
