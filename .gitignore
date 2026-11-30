@@ -31,3 +31,8 @@ firebase-debug.log
 .idea/
 .vscode/
 Thumbs.db
+
+# Local developer notes (kept on your computer, never pushed to GitHub)
+CLAUDE.md
+frontend/CLAUDE.md
+.claude/
