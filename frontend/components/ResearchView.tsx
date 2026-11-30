@@ -892,14 +892,16 @@ function Card({
   count,
   headerAction,
   children,
+  className,
 }: {
   title: string;
   count?: number;
   headerAction?: React.ReactNode;
   children: React.ReactNode;
+  className?: string;
 }) {
   return (
-    <section className="rounded-2xl border border-line bg-surface/95 shadow-xl backdrop-blur-md">
+    <section className={`rounded-2xl border border-line bg-surface/95 shadow-xl backdrop-blur-md ${className ?? ""}`}>
       <div className="flex items-center justify-between border-b border-line px-6 py-3.5">
         <div className="flex items-center gap-2">
           <h3 className="font-serif text-[16px] font-normal tracking-tight text-ink">{title}</h3>
