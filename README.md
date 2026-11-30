@@ -39,9 +39,9 @@
 
 <p align="center">
   <a href="https://github.com/user-attachments/assets/d3bfb23f-bc58-4c19-9de3-dbfd97cdd504">
-    <video src="https://github.com/user-attachments/assets/d3bfb23f-bc58-4c19-9de3-dbfd97cdd504" width="800" controls></video>
+    <img src="https://github.com/user-attachments/assets/57cbd63a-385a-43d8-8502-8a740675a091" width="800" alt="Watch Project Demo">
   </a>
-</p>
+</p>>
 
 ---
 
