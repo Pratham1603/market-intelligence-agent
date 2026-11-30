@@ -1,24 +1,23 @@
 @import "tailwindcss";
 
 /*
-  Design tokens matched to the AI Market Intelligence reference UI:
-  clean light surfaces, a vivid blue brand, soft pastel status colors, Inter type.
-  Tailwind v4 turns each --color-* token into utilities (bg-canvas, text-ink, border-line, ...).
+  Design tokens matched to 21st.dev / Tessel Agent standard:
+  editorial serif for headings & brand, clean sans for UI, JetBrains mono for metrics/rulers.
 */
 @theme {
-  --color-canvas: #f6f7f9; /* app background */
+  --color-canvas: #f8fafc; /* app background */
   --color-surface: #ffffff; /* cards / panels */
-  --color-surface-2: #fbfcfe; /* subtle raised rows */
-  --color-line: #e8eaed; /* borders / dividers */
+  --color-surface-2: #f1f5f9; /* subtle raised rows */
+  --color-line: #e2e8f0; /* borders / dividers */
 
-  --color-ink: #0f172a; /* headings */
+  --color-ink: #0a0a0b; /* crisp headings */
   --color-ink-soft: #334155; /* body */
   --color-muted: #64748b; /* secondary text */
   --color-faint: #94a3b8; /* tertiary text / icons */
 
   --color-brand: #2563eb;
   --color-brand-600: #1d4ed8;
-  --color-brand-50: #eef3ff;
+  --color-brand-50: #eff6ff;
 
   --color-success: #16a34a;
   --color-success-bg: #dcfce7;
@@ -31,25 +30,26 @@
   --color-teal: #14b8a6;
   --color-teal-bg: #ccfbf1;
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Tiempos Headline", "Charter", "Bitstream Charter", "Iowan Old Style", "Source Serif 4", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Inter", "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --radius: 0.75rem;
 }
 
-/* Dark theme — redefine the same semantic tokens. Applies on manual toggle (data-theme="dark")
-   and on system preference (unless the user forced light). */
+/* Dark theme — redefine semantic tokens for high-contrast, deep night palette */
 :root[data-theme="dark"] {
-  --color-canvas: #0b0e14;
-  --color-surface: #121722;
-  --color-surface-2: #171d29;
-  --color-line: #26303f;
-  --color-ink: #f1f5f9;
-  --color-ink-soft: #cbd5e1;
-  --color-muted: #94a3b8;
-  --color-faint: #64748b;
-  --color-brand: #4b8bff;
-  --color-brand-600: #3b82f6;
-  --color-brand-50: #16203a;
+  --color-canvas: #000000;
+  --color-surface: #000000;
+  --color-surface-2: #08090d;
+  --color-line: rgba(255, 255, 255, 0.08);
+  --color-ink: #ffffff;
+  --color-ink-soft: #e2e8f0;
+  --color-muted: #888d99;
+  --color-faint: #525866;
+  --color-brand: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-brand-50: rgba(59, 130, 246, 0.12);
   --color-success: #34d399;
   --color-success-bg: #0f2a20;
   --color-danger: #f87171;
@@ -63,17 +63,17 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --color-canvas: #0b0e14;
-    --color-surface: #121722;
-    --color-surface-2: #171d29;
-    --color-line: #26303f;
-    --color-ink: #f1f5f9;
-    --color-ink-soft: #cbd5e1;
-    --color-muted: #94a3b8;
-    --color-faint: #64748b;
-    --color-brand: #4b8bff;
-    --color-brand-600: #3b82f6;
-    --color-brand-50: #16203a;
+    --color-canvas: #000000;
+    --color-surface: #000000;
+    --color-surface-2: #08090d;
+    --color-line: rgba(255, 255, 255, 0.08);
+    --color-ink: #ffffff;
+    --color-ink-soft: #e2e8f0;
+    --color-muted: #888d99;
+    --color-faint: #525866;
+    --color-brand: #3b82f6;
+    --color-brand-600: #2563eb;
+    --color-brand-50: rgba(59, 130, 246, 0.12);
     --color-success: #34d399;
     --color-success-bg: #0f2a20;
     --color-danger: #f87171;
@@ -115,5 +115,120 @@ body {
 
 /* Brand gradient used by the logo mark and primary send button. */
 .brand-gradient {
-  background-image: linear-gradient(135deg, #3b82f6 0%, #2563eb 55%, #4f46e5 100%);
+  background-image: linear-gradient(135deg, #1b36f2 0%, #2563eb 55%, #3b82f6 100%);
+}
+
+/* 21st.dev Living Pixel Logo Hover Animation */
+.tsl-mark rect {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1), transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tsl-brand:hover .tsl-mark rect:nth-child(odd) {
+  transform: scale(0.55);
+  opacity: 0.5;
+}
+.tsl-brand:hover .tsl-mark rect:nth-child(5) {
+  transform: rotate(45deg) scale(0.9);
+}
+
+/* ==========================================================================
+   Print & PDF Export Stylesheet
+   Formats the dossier for clean, high-contrast A4/Letter paper printing
+   ========================================================================== */
+@media print {
+  /* Hide interactive chrome and widgets */
+  aside,
+  header,
+  canvas,
+  button,
+  nav,
+  .no-print,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  /* Reset layout constraints and color scheme for white paper */
+  html,
+  body {
+    height: auto !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-size: 11pt !important;
+    line-height: 1.5 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  /* Expand the main wrapper and report to 100% */
+  main,
+  .printable-report {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+
+  /* Text & Heading colors on paper */
+  .printable-report * {
+    color: #111827 !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .printable-report h1,
+  .printable-report h2,
+  .printable-report h3 {
+    color: #000000 !important;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  /* Key finding cards with subtle border on paper */
+  .printable-report .key-finding-card {
+    border: 1px solid #d1d5db !important;
+    border-radius: 6px !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    margin-bottom: 12px !important;
+  }
+
+  /* Decision badges on paper */
+  .printable-report .grid {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* Print header banner */
+  .print-banner {
+    display: block !important;
+    border-bottom: 2px solid #000000 !important;
+    padding-bottom: 8px !important;
+    margin-bottom: 20px !important;
+  }
+
+  .print-banner * {
+    color: #000000 !important;
+  }
+
+  /* Ground truth sources section on print */
+  .print-sources {
+    display: block !important;
+    margin-top: 24px !important;
+    border-top: 1px solid #d1d5db !important;
+    padding-top: 12px !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  a {
+    text-decoration: underline !important;
+    color: #1d4ed8 !important;
+  }
 }

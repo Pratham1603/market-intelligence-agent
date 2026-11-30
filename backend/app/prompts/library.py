@@ -91,8 +91,16 @@ the impact. Cite source URLs. If evidence is thin or conflicting, say so.
 
 # --- User-message renderers (dynamic content goes AFTER the cached system prefix) -----------
 
-def render_planner_user(query: str) -> str:
+def render_planner_user(query: str, mode: str = "deep") -> str:
+    mode_instructions = {
+        "search": "MODE: Fast Web Search. Prioritize quick factual answers using 1-2 rapid web searches.",
+        "company": "MODE: Deep Company Focus. Prioritize the target company's official domain, product releases, brand profile, and documentation.",
+        "market": "MODE: Comprehensive Market Analysis. Prioritize cross-competitor comparisons, pricing shifts, and industry landscape analysis.",
+        "deep": "MODE: Full Deep Research. Thorough multi-source investigation across news, primary docs, and corroborating evidence.",
+    }
+    instruction = mode_instructions.get(mode, mode_instructions["deep"])
     return f"""Create the research plan for this question.
+{instruction}
 <user_query>
 {sanitize_untrusted(query, max_chars=2000)}
 </user_query>"""

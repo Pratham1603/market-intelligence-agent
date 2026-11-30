@@ -9,7 +9,7 @@ from typing import Literal
 
 from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_core.runnables import RunnableConfig
-from langchain_openai import ChatOpenAI
+from langchain_google_genai import ChatGoogleGenerativeAI
 
 from app.config import settings
 from app.graph.state import IntelligenceState
@@ -17,15 +17,15 @@ from app.prompts import DYNAMIC_QUESTIONS_SYSTEM, render_dynamic_questions_user
 from app.schemas import DynamicQuestions, JevQuestionSpec
 from app.tools.jev import run_decision
 
-MAX_ITERATIONS = 2
+MAX_ITERATIONS = 1  # Conserve Laya trial credits (limits each query to 1 decision evaluation)
 CONFIDENCE_FLOOR = 0.55  # below this on the "is this real" signal, we try one more research pass
 
 
 async def _dynamic_questions(state: IntelligenceState, config: RunnableConfig) -> list[JevQuestionSpec]:
     """Phase 6: ask the LLM to propose 1-2 query-specific Jev questions."""
     try:
-        llm = ChatOpenAI(
-            model=settings.OPENAI_MODEL, api_key=settings.OPENAI_API_KEY, temperature=0.3, stream_usage=True
+        llm = ChatGoogleGenerativeAI(
+            model=settings.GEMINI_MODEL, google_api_key=settings.GEMINI_API_KEY, temperature=0.3, max_retries=5
         ).with_structured_output(DynamicQuestions)
         entities = (state.get("plan") or {}).get("entities", [])
         out: DynamicQuestions = await llm.ainvoke(

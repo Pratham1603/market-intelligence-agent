@@ -18,4 +18,4 @@ os.environ.setdefault("DEEPEVAL_TELEMETRY_OPT_OUT", "YES")
 os.environ.setdefault("DEEPEVAL_RESULTS_FOLDER", str(BACKEND_ROOT / ".deepeval"))
 
 # LLM judge model for DeepEval metrics.
-JUDGE_MODEL = "gpt-4o-mini"
+JUDGE_MODEL = "gemini-flash-lite-latest"

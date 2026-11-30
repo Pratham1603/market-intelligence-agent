@@ -1,49 +1,64 @@
 "use client";
 
+import { useState } from "react";
+import Link from "next/link";
 import { useAuth } from "@/lib/auth-context";
 import { useTheme } from "@/lib/theme";
 import { BrandLogo } from "./BrandLogo";
 
 const NAV = [
-  { label: "New Research", icon: SearchIcon, active: true },
-  { label: "Research History", icon: HistoryIcon },
-  { label: "Companies", icon: BuildingIcon },
-  { label: "Saved Reports", icon: ReportIcon },
-  { label: "Settings", icon: GearIcon },
+  { id: "new", label: "New Research", icon: SearchIcon },
+  { id: "history", label: "Research History", icon: HistoryIcon },
+  { id: "companies", label: "Companies", icon: BuildingIcon },
+  { id: "reports", label: "Saved Reports", icon: ReportIcon },
+  { id: "settings", label: "Settings", icon: GearIcon },
 ];
 
-export function Sidebar() {
+interface SidebarProps {
+  activeNav?: string;
+  onSelectNav?: (key: string) => void;
+}
+
+export function Sidebar({ activeNav = "new", onSelectNav }: SidebarProps) {
   const { user, logout } = useAuth();
   const { theme, toggle } = useTheme();
+  const [avatarError, setAvatarError] = useState(false);
   const name = user?.displayName ?? user?.email?.split("@")[0] ?? "You";
   const initial = name.charAt(0).toUpperCase();
+  const avatarUrl = user?.photoURL || user?.providerData?.find((p) => p.photoURL)?.photoURL;
 
   return (
     <aside className="flex w-64 shrink-0 flex-col border-r border-line bg-surface">
       <div className="px-5 py-5">
-        <BrandLogo />
+        <Link href="/" title="Back to Home Page" className="block">
+          <BrandLogo />
+        </Link>
       </div>
 
       <nav className="flex-1 px-3 py-2 space-y-1">
-        {NAV.map(({ label, icon: Icon, active }) => (
-          <button
-            key={label}
-            className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-[14px] font-medium transition ${
-              active
-                ? "bg-brand-50 text-brand"
-                : "text-muted hover:bg-surface-2 hover:text-ink-soft"
-            }`}
-          >
-            <Icon />
-            {label}
-          </button>
-        ))}
+        {NAV.map(({ id, label, icon: Icon }) => {
+          const active = activeNav === id;
+          return (
+            <button
+              key={id}
+              onClick={() => onSelectNav?.(id)}
+              className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-[13.5px] font-medium transition ${
+                active
+                  ? "bg-brand-50 text-brand font-semibold shadow-xs"
+                  : "text-muted hover:bg-surface-2 hover:text-ink"
+              }`}
+            >
+              <Icon />
+              {label}
+            </button>
+          );
+        })}
       </nav>
 
       <div className="px-3 pb-1">
         <button
           onClick={toggle}
-          className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-[14px] font-medium text-muted transition hover:bg-surface-2 hover:text-ink-soft"
+          className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-[13.5px] font-medium text-muted transition hover:bg-surface-2 hover:text-ink"
         >
           {theme === "dark" ? <SunIcon /> : <MoonIcon />}
           {theme === "dark" ? "Light mode" : "Dark mode"}
@@ -52,9 +67,20 @@ export function Sidebar() {
 
       <div className="border-t border-line p-3">
         <div className="flex items-center gap-3 rounded-lg px-2 py-2">
-          <div className="brand-gradient flex h-9 w-9 items-center justify-center rounded-full text-sm font-semibold text-white">
-            {initial}
-          </div>
+          {avatarUrl && !avatarError ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={avatarUrl}
+              alt={name}
+              referrerPolicy="no-referrer"
+              onError={() => setAvatarError(true)}
+              className="h-9 w-9 shrink-0 rounded-full object-cover border border-line"
+            />
+          ) : (
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-semibold text-white">
+              {initial}
+            </div>
+          )}
           <div className="min-w-0 flex-1">
             <div className="truncate text-sm font-medium text-ink">{name}</div>
             <div className="truncate text-xs text-muted">{user?.email}</div>
@@ -62,7 +88,7 @@ export function Sidebar() {
           <button
             onClick={() => logout()}
             title="Sign out"
-            className="rounded-md p-1.5 text-faint transition hover:bg-surface-2 hover:text-danger"
+            className="rounded-md p-1.5 text-muted transition hover:bg-surface-2 hover:text-danger"
           >
             <LogoutIcon />
           </button>

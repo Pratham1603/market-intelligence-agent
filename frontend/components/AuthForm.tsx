@@ -5,7 +5,8 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { FirebaseError } from "firebase/app";
 import { useAuth } from "@/lib/auth-context";
-import { BrandLogo } from "./BrandLogo";
+import { BrandLogo, BrandLogoWhite } from "./BrandLogo";
+import { MosaicBackground } from "./MosaicBackground";
 
 const FEATURES = [
   "Deep research across the live web",
@@ -59,7 +60,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
       } else {
         await signIn(email, password);
       }
-      router.push("/");
+      router.push("/app");
     } catch (err) {
       setError(friendlyError(err));
     } finally {
@@ -72,7 +73,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
     setBusy(true);
     try {
       await signInWithGoogle();
-      router.push("/");
+      router.push("/app");
     } catch (err) {
       setError(friendlyError(err));
     } finally {
@@ -82,41 +83,109 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 
   return (
     <div className="min-h-screen grid lg:grid-cols-2">
-      {/* Brand panel */}
-      <div className="brand-gradient relative hidden lg:flex flex-col justify-between p-12 text-white">
-        <BrandLogoWhite />
-        <div className="space-y-6">
-          <h1 className="text-4xl font-semibold leading-tight max-w-md">
-            Know what changed, the moment it matters.
-          </h1>
-          <p className="text-white/80 max-w-md text-[15px] leading-relaxed">
-            Ask any market question. Autonomous agents research the web, verify the evidence, and
-            deliver a sourced intelligence report with impact and recommended actions.
-          </p>
-          <ul className="space-y-3 pt-2">
-            {FEATURES.map((f) => (
-              <li key={f} className="flex items-center gap-3 text-white/90 text-[15px]">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white/20">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M20 6 9 17l-5-5" />
-                  </svg>
+      {/* Brand panel with living 21st.dev pixel mosaic */}
+      <MosaicBackground
+        scene="columns"
+        interactive={true}
+        showRuler={false}
+        className="relative hidden lg:flex flex-col justify-between p-12 text-white bg-[#0a1033]"
+      >
+        <div className="flex flex-col justify-between h-full min-h-[640px] relative z-20">
+          <div className="flex items-center justify-between">
+            <BrandLogoWhite />
+          </div>
+
+          {/* Black box card referencing the 21st.dev stage prompt card */}
+          <div className="my-auto w-full max-w-lg">
+            <div
+              className="rounded-xl p-3 sm:p-4 text-left backdrop-blur-md"
+              style={{
+                background: "rgba(11, 13, 19, 0.94)",
+                boxShadow: "0 0 0 6px rgba(255, 255, 255, 0.22), 0 30px 60px -24px rgba(12, 20, 80, 0.65)",
+              }}
+            >
+              <div className="flex items-center justify-between px-2 pb-2.5 text-xs text-white/60">
+                <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-wide text-white/80">
+                  <span className="h-1.5 w-1.5 rounded-[1px] bg-blue-500 inline-block" />
+                  Autonomous Research
                 </span>
-                {f}
-              </li>
-            ))}
-          </ul>
+                <span className="font-mono text-[10px] text-white/50 tracking-wider uppercase">
+                  Gemini 1.5 · Laya AI
+                </span>
+              </div>
+
+              <div className="rounded-lg border border-white/12 bg-[#07080c]/85 p-5 sm:p-6 transition-colors">
+                <h2 className="font-serif text-2xl sm:text-[27px] font-normal leading-tight tracking-tight text-white">
+                  Know what changed, the moment it matters.
+                </h2>
+                <p className="mt-2.5 text-white/80 text-[13.5px] leading-relaxed">
+                  Ask any market question. Autonomous agents research the web, verify the evidence, and
+                  deliver a sourced intelligence report with impact and recommended actions.
+                </p>
+
+                <ul className="space-y-2.5 pt-4 mt-4 border-t border-white/10">
+                  {FEATURES.map((f) => (
+                    <li key={f} className="flex items-center gap-2.5 text-white/85 text-[13px]">
+                      <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-blue-500/20 text-blue-400">
+                        <svg
+                          width="10"
+                          height="10"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="3"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M20 6 9 17l-5-5" />
+                        </svg>
+                      </span>
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="flex items-center justify-between pt-3.5 mt-3.5 border-t border-white/10">
+                  <div className="inline-flex items-center gap-1.5 rounded-md border border-white/12 bg-white/5 px-2.5 py-1 font-mono text-[11px] text-white/80">
+                    <span>Deep Research</span>
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </div>
+                  <div className="flex h-7 w-7 items-center justify-center rounded-md border border-white/12 bg-white/10 text-white/90">
+                    <svg
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="m5 12 7-7 7 7" />
+                      <path d="M12 19V5" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p className="text-white/60 text-xs font-mono">
+            POWERED BY GOOGLE GEMINI 1.5 · CONTEXT.DEV · LAYA AI
+          </p>
         </div>
-        <p className="text-white/50 text-sm">Powered by OpenAI · Context.dev · Jev</p>
-      </div>
+      </MosaicBackground>
 
       {/* Form panel */}
       <div className="flex items-center justify-center p-6 sm:p-12 bg-canvas">
-        <div className="w-full max-w-sm">
+        <div className="w-full max-w-md rounded-2xl border border-line bg-surface/90 p-8 shadow-sm backdrop-blur-xs">
           <div className="lg:hidden mb-8">
             <BrandLogo />
           </div>
 
-          <h2 className="text-2xl font-semibold text-ink">
+          <h2 className="font-serif text-2xl font-normal tracking-tight text-ink">
             {isSignup ? "Create your account" : "Welcome back"}
           </h2>
           <p className="mt-1.5 text-muted text-[15px]">
@@ -231,19 +300,7 @@ function Field({
   );
 }
 
-function BrandLogoWhite() {
-  return (
-    <div className="flex items-center gap-2.5">
-      <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/15">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="text-white">
-          <path d="M4 18 L9 11 L13 14 L20 5" />
-          <circle cx="20" cy="5" r="1.6" fill="currentColor" stroke="none" />
-        </svg>
-      </div>
-      <span className="text-[17px] font-semibold text-white">AI Market Intelligence</span>
-    </div>
-  );
-}
+
 
 function GoogleIcon() {
   return (

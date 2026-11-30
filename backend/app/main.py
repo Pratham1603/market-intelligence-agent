@@ -27,7 +27,7 @@ NODE_META: dict[str, tuple[str, RunStatus]] = {
     "research_tools": ("Gathering web data", RunStatus.RESEARCHING),
     "apply_gaps": ("Following up on research gaps", RunStatus.RESEARCHING),
     "evidence_analyst": ("Evidence Analyst: extracting claims", RunStatus.VALIDATING),
-    "decision": ("Jev Decision Engine: evaluating", RunStatus.DECIDING),
+    "decision": ("Laya Decision Engine: evaluating", RunStatus.DECIDING),
     "synthesizer": ("Synthesizing final report", RunStatus.SYNTHESIZING),
     "finalize": ("Finalizing", RunStatus.SYNTHESIZING),
 }
@@ -49,11 +49,13 @@ def health() -> dict[str, object]:
     return {
         "status": "ok",
         "config": {
-            "openai_key_set": bool(settings.OPENAI_API_KEY),
+            "gemini_key_set": bool(settings.GEMINI_API_KEY),
+            "openai_key_set": bool(settings.GEMINI_API_KEY or settings.OPENAI_API_KEY),
             "context_dev_key_set": bool(settings.CONTEXT_DEV_API_KEY),
-            "typesafe_key_set": bool(settings.TYPESAFE_API_KEY),
+            "laya_key_set": bool(settings.LAYA_API_KEY),
+            "typesafe_key_set": bool(settings.LAYA_API_KEY or settings.TYPESAFE_API_KEY),
             "langfuse_enabled": settings.langfuse_enabled,
-            "model": settings.OPENAI_MODEL,
+            "model": settings.GEMINI_MODEL,
         },
     }
 
@@ -108,13 +110,13 @@ def _extract_sources_from_tool(tool: str, output: object) -> list[dict]:
 
 async def _run_stream(req: ResearchRequest, uid: Optional[str]) -> AsyncGenerator[dict, None]:
     """Drive the skeleton graph and translate LangChain events into our typed SSE envelope."""
-    # Guard: without an OpenAI key the graph can't run. Fail loudly but gracefully so the
+    # Guard: without a Gemini key the graph can't run. Fail loudly but gracefully so the
     # frontend can render a clear message (and the rest of the pipe is still exercised).
-    if not settings.OPENAI_API_KEY:
+    if not (settings.GEMINI_API_KEY or settings.OPENAI_API_KEY):
         yield _sse(SSEEvent(
             type="error",
             status=RunStatus.ERROR,
-            payload={"message": "OPENAI_API_KEY is not set on the backend. Add it to .env and restart."},
+            payload={"message": "GEMINI_API_KEY is not set on the backend. Add it to .env and restart."},
         ))
         yield _sse(SSEEvent(type="done", status=RunStatus.ERROR, payload={}))
         return
@@ -134,11 +136,11 @@ async def _run_stream(req: ResearchRequest, uid: Optional[str]) -> AsyncGenerato
     final_evidence: list[dict] = []
     final_decisions: list[dict] = []
     final_answer = ""
-    openai_in = openai_out = jev_in = jev_out = 0
+    llm_in = llm_out = jev_in = jev_out = 0
 
     try:
         async for ev in intelligence_graph.astream_events(
-            {"query": req.query}, config=config, version="v2"
+            {"query": req.query, "mode": getattr(req, "mode", "deep")}, config=config, version="v2"
         ):
             kind = ev.get("event")
             name = ev.get("name", "")
@@ -149,12 +151,12 @@ async def _run_stream(req: ResearchRequest, uid: Optional[str]) -> AsyncGenerato
                 yield _sse(SSEEvent(type="node", node=name, status=status, payload={"label": label}))
 
             elif kind == "on_chat_model_end":
-                # Phase 7: accumulate OpenAI token usage.
+                # Accumulate Gemini LLM token usage.
                 out = data.get("output")
                 usage = getattr(out, "usage_metadata", None) if out is not None else None
                 if usage:
-                    openai_in += usage.get("input_tokens", 0) or 0
-                    openai_out += usage.get("output_tokens", 0) or 0
+                    llm_in += usage.get("input_tokens", 0) or 0
+                    llm_out += usage.get("output_tokens", 0) or 0
 
             elif kind == "on_chain_end" and name == "planner":
                 plan = (data.get("output") or {}).get("plan", {})
@@ -206,7 +208,7 @@ async def _run_stream(req: ResearchRequest, uid: Optional[str]) -> AsyncGenerato
                 out = data.get("output") or {}
                 final_sources = out.get("sources", [])
 
-        cost = compute_cost(openai_in, openai_out, jev_in, jev_out).model_dump()
+        cost = compute_cost(llm_in, llm_out, jev_in, jev_out).model_dump()
         yield _sse(SSEEvent(type="data", node="finalize", status=RunStatus.COMPLETE,
                             payload={"report": final_report, "answer": final_answer,
                                      "sources": final_sources, "evidence": final_evidence,

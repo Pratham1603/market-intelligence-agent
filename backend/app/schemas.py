@@ -44,6 +44,7 @@ class ResearchRequest(BaseModel):
     selects from Firestore (context engineering happens here)."""
     query: str
     run_id: str
+    mode: str = "deep"
     context_slice: dict[str, Any] = Field(default_factory=dict)
 
 
@@ -144,11 +145,17 @@ class SynthesizedReport(BaseModel):
 # --- Cost accounting (Phase 7) --------------------------------------------------------------
 
 class CostBreakdown(BaseModel):
+    gemini_input_tokens: int = 0
+    gemini_output_tokens: int = 0
     openai_input_tokens: int = 0
     openai_output_tokens: int = 0
+    laya_input_tokens: int = 0
+    laya_output_tokens: int = 0
     jev_input_tokens: int = 0
     jev_output_tokens: int = 0
+    gemini_usd: float = 0.0
     openai_usd: float = 0.0
+    laya_usd: float = 0.0
     jev_usd: float = 0.0
     total_usd: float = 0.0
 

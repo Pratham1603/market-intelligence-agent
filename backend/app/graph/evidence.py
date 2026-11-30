@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_core.runnables import RunnableConfig
-from langchain_openai import ChatOpenAI
+from langchain_google_genai import ChatGoogleGenerativeAI
 
 from app.config import settings
 from app.graph.state import IntelligenceState
@@ -22,8 +22,8 @@ async def evidence_node(state: IntelligenceState, config: RunnableConfig) -> dic
     if not documents:
         return {"evidence": [], "contradictions": [], "status": "validating"}
 
-    llm = ChatOpenAI(
-        model=settings.OPENAI_MODEL, api_key=settings.OPENAI_API_KEY, temperature=0, stream_usage=True
+    llm = ChatGoogleGenerativeAI(
+        model=settings.GEMINI_MODEL, google_api_key=settings.GEMINI_API_KEY, temperature=0, max_retries=5
     ).with_structured_output(EvidenceExtraction)
 
     messages = [

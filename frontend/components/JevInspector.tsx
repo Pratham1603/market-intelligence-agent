@@ -26,14 +26,14 @@ export function JevInspector({ debug }: { debug: JevDebug }) {
         className="flex w-full items-center justify-between px-4 py-3 text-left"
       >
         <span className="flex items-center gap-2 text-[13px] font-semibold text-ink">
-          <JevMark /> Jev decision I/O
+          <JevMark /> Laya decision I/O
           {debug.model && <span className="font-normal text-faint">· {debug.model}</span>}
         </span>
         <Chevron open={open} />
       </button>
       {open && (
         <div className="space-y-3 border-t border-line p-4">
-          <Block title="State sent to Jev">
+          <Block title="State sent to Laya">
             <pre className="whitespace-pre-wrap break-words text-[12px] leading-relaxed text-ink-soft">{debug.state}</pre>
           </Block>
           <Block title="Questions (typed primitives)">

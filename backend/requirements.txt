@@ -7,10 +7,11 @@ python-dotenv==1.0.1
 httpx==0.28.1
 
 # Agent orchestration
-langgraph==0.2.60
-langchain==0.3.13
-langchain-openai==0.2.14
-langchain-core==0.3.28
+langgraph>=1.2.0
+langchain>=1.5.0
+langchain-google-genai>=4.5.0
+langchain-core>=1.8.0
+google-genai>=3.3.0
 
 # Decisions
 typesafe-sdk==0.7.0

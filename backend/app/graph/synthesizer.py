@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_core.runnables import RunnableConfig
-from langchain_openai import ChatOpenAI
+from langchain_google_genai import ChatGoogleGenerativeAI
 
 from app.config import settings
 from app.graph.guardrails import guard_output
@@ -17,8 +17,8 @@ from app.schemas import SynthesizedReport
 
 
 async def synthesizer_node(state: IntelligenceState, config: RunnableConfig) -> dict:
-    llm = ChatOpenAI(
-        model=settings.OPENAI_MODEL, api_key=settings.OPENAI_API_KEY, temperature=0.3, stream_usage=True
+    llm = ChatGoogleGenerativeAI(
+        model=settings.GEMINI_MODEL, google_api_key=settings.GEMINI_API_KEY, temperature=0.3, max_retries=5
     ).with_structured_output(SynthesizedReport)
 
     evidence = state.get("evidence", [])

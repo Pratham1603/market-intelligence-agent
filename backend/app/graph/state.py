@@ -12,6 +12,7 @@ from langgraph.graph.message import add_messages
 
 class IntelligenceState(TypedDict, total=False):
     query: str
+    mode: str                                    # research mode: "deep", "search", "company", "market"
     input_flags: list[str]                       # guardrail flags on the user input
     plan: dict[str, Any]                          # ResearchPlan (as dict)
     messages: Annotated[list, add_messages]       # researcher tool-calling scratchpad

@@ -11,7 +11,7 @@ from __future__ import annotations
 from typing import TypedDict
 
 from langchain_core.messages import HumanMessage, SystemMessage
-from langchain_openai import ChatOpenAI
+from langchain_google_genai import ChatGoogleGenerativeAI
 from langgraph.graph import END, START, StateGraph
 
 from app.config import settings
@@ -30,12 +30,12 @@ class SkeletonState(TypedDict):
     answer: str
 
 
-def _make_llm() -> ChatOpenAI:
-    return ChatOpenAI(
-        model=settings.OPENAI_MODEL,
-        api_key=settings.OPENAI_API_KEY,
+def _make_llm() -> ChatGoogleGenerativeAI:
+    return ChatGoogleGenerativeAI(
+        model=settings.GEMINI_MODEL,
+        google_api_key=settings.GEMINI_API_KEY,
         temperature=0.2,
-        streaming=True,
+        max_retries=5,
     )
 
 

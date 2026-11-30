@@ -7,13 +7,13 @@ import { getAnalytics } from "firebase/analytics";
 // Your web app's Firebase configuration
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "AIzaSyDmdNvNjz74cd4Bo2niTRTEy-vorcCdXs8",
-  authDomain: "market-intelligence-2145e.firebaseapp.com",
-  projectId: "market-intelligence-2145e",
-  storageBucket: "market-intelligence-2145e.firebasestorage.app",
-  messagingSenderId: "566078927291",
-  appId: "1:566078927291:web:ecffbc13e785796d3bd49e",
-  measurementId: "G-5TV7DMKYT4"
+  apiKey: "AIzaSyBl-PSzYGzsZV0Ez2WLgKrKGg0t6LLHqAQ",
+  authDomain: "market-research-agent-84560.firebaseapp.com",
+  projectId: "market-research-agent-84560",
+  storageBucket: "market-research-agent-84560.firebasestorage.app",
+  messagingSenderId: "543240826120",
+  appId: "1:543240826120:web:9fbc6f504477989fa750bd",
+  measurementId: "G-ETDR59K8R8"
 };
 
 // Initialize Firebase

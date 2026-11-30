@@ -14,7 +14,7 @@ from typing import Literal
 
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
 from langchain_core.runnables import RunnableConfig
-from langchain_openai import ChatOpenAI
+from langchain_google_genai import ChatGoogleGenerativeAI
 from langgraph.graph import END, START, StateGraph
 
 from app.config import settings
@@ -27,13 +27,12 @@ from app.tools.context_tools import RESEARCH_TOOLS, RESEARCH_TOOLS_BY_NAME
 MAX_TOOL_ROUNDS = 4
 
 
-def _researcher_llm() -> ChatOpenAI:
-    return ChatOpenAI(
-        model=settings.OPENAI_MODEL,
-        api_key=settings.OPENAI_API_KEY,
+def _researcher_llm() -> ChatGoogleGenerativeAI:
+    return ChatGoogleGenerativeAI(
+        model=settings.GEMINI_MODEL,
+        google_api_key=settings.GEMINI_API_KEY,
         temperature=0.2,
-        streaming=True,
-        stream_usage=True,  # emit token usage on streamed responses (Phase 7 cost tracking)
+        max_retries=5,
     )
 
 
@@ -57,23 +56,34 @@ async def researcher_model_node(state: IntelligenceState, config: RunnableConfig
     rounds = sum(
         1 for m in messages if isinstance(m, AIMessage) and getattr(m, "tool_calls", None)
     )
+    mode = state.get("mode", "deep")
+    max_rounds = 2 if mode == "search" else MAX_TOOL_ROUNDS
 
+    seed_messages: list = []
     # Seed the conversation on the first pass with the system prompt (stable prefix) + task.
     if not messages:
-        messages = [
+        mode_descriptions = {
+            "search": "FAST WEB SEARCH: Find the answer quickly with 1-2 focused web searches or web answers.",
+            "company": "COMPANY FOCUS: Deep-dive into the target company's official site, docs, brand profile, and pricing.",
+            "market": "MARKET ANALYSIS: Analyze competitive positioning, market dynamics, and pricing benchmarks across alternatives.",
+            "deep": "DEEP RESEARCH: Multi-step investigation producing thoroughly sourced evidence.",
+        }
+        mode_desc = mode_descriptions.get(mode, mode_descriptions["deep"])
+        seed_messages = [
             SystemMessage(content=RESEARCHER_SYSTEM),
             HumanMessage(
                 content=(
-                    "Research this question and produce a sourced synthesis.\n"
+                    f"Research this question and produce a sourced synthesis ({mode_desc}).\n"
                     f"<user_query>\n{sanitize_untrusted(state['query'], max_chars=2000)}\n</user_query>\n"
                     f"<research_plan>\n{_plan_summary(state.get('plan', {}))}\n</research_plan>"
                 )
             ),
         ]
+        messages = list(seed_messages)
 
     llm = _researcher_llm()
     # Past the round budget: force a final answer by not offering tools.
-    if rounds >= MAX_TOOL_ROUNDS:
+    if rounds >= max_rounds:
         llm_final = llm  # no tools bound
         ai = await llm_final.ainvoke(
             messages + [HumanMessage(content="Stop researching. Write the final sourced answer now.")],
@@ -81,7 +91,7 @@ async def researcher_model_node(state: IntelligenceState, config: RunnableConfig
         )
     else:
         ai = await llm.bind_tools(RESEARCH_TOOLS).ainvoke(messages, config)
-    return {"messages": [ai]}
+    return {"messages": seed_messages + [ai]}
 
 
 async def research_tools_node(state: IntelligenceState, config: RunnableConfig) -> dict:

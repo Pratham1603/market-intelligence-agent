@@ -7,6 +7,7 @@ const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000"
 export interface ResearchArgs {
   query: string;
   runId: string;
+  mode?: string;
   idToken?: string | null;
   onEvent: (event: SSEEvent) => void;
   signal?: AbortSignal;
@@ -15,6 +16,7 @@ export interface ResearchArgs {
 export async function streamResearch({
   query,
   runId,
+  mode = "deep",
   idToken,
   onEvent,
   signal,
@@ -25,7 +27,7 @@ export async function streamResearch({
       "Content-Type": "application/json",
       ...(idToken ? { Authorization: `Bearer ${idToken}` } : {}),
     },
-    body: JSON.stringify({ query, run_id: runId, context_slice: {} }),
+    body: JSON.stringify({ query, run_id: runId, mode, context_slice: {} }),
     signal,
   });
 

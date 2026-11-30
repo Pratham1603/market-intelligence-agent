@@ -68,11 +68,17 @@ export interface Decision {
 }
 
 export interface CostBreakdown {
+  gemini_input_tokens?: number;
+  gemini_output_tokens?: number;
   openai_input_tokens: number;
   openai_output_tokens: number;
+  laya_input_tokens?: number;
+  laya_output_tokens?: number;
   jev_input_tokens: number;
   jev_output_tokens: number;
+  gemini_usd?: number;
   openai_usd: number;
+  laya_usd?: number;
   jev_usd: number;
   total_usd: number;
 }
