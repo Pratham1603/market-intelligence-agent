@@ -458,7 +458,10 @@ Distributed under the **MIT License**. See `LICENSE` for details.
 
 ---
 
+### Links
+- [Notion Documentation](https://app.notion.com/p/Market-Research-Intelligence-428b2efb487d80d88e7cdd37239487cf?source=copy_link) - How I Build This
 
+---
 
 <div align="center">
   <sub>Built with Google Gemini 1.5 • LangGraph • Context.dev • Laya AI • Next.js 15</sub>
