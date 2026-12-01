@@ -1,7 +1,7 @@
 # Complete AI Agent Engineer Interview Guide: AI Market Intelligence
 
 > **Target Roles:** AI Agent Engineer · LLM Systems Engineer · Applied AI Engineer · Full-Stack AI Engineer  
-> **Live Application:** [market-intelligence-agent-vert.vercel.app](https://market-intelligence-agent-vert.vercel.app)  
+> **Live Application:** :
 > **Repository:** [github.com/Pratham1603/market-intelligence-agent](https://github.com/Pratham1603/market-intelligence-agent)  
 > **Core Stack:** Next.js 16 (React 19, Tailwind v4) · FastAPI · LangGraph · Google Gemini · Context.dev · Laya AI (`typesafe-sdk`) · Firebase Auth & Firestore · Langfuse · DeepEval · Vercel + Render
 
