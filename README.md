@@ -460,6 +460,7 @@ Distributed under the **MIT License**. See `LICENSE` for details.
 
 ### Links
 - [Notion Documentation](https://app.notion.com/p/Market-Research-Intelligence-428b2efb487d80d88e7cdd37239487cf?source=copy_link) - How I Build This
+- [Medium Blog](https://medium.com/@prathamharer1603/i-wanted-to-experiment-with-laya-ai-so-i-built-a-market-intelligence-agent-c46b9d5eb89d) 
 
 ---
 
